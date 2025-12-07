@@ -1,6 +1,23 @@
 using UnityEngine;
 
-public class Node : MonoBehaviour
+public class Node 
 {
-   
+    public bool walkable;
+    public Vector3 worldPosition;
+	public int xIndex;
+	public int yIndex;
+	public int gCost;
+	public int hCost;
+	public Node parent;
+
+	public int fCost;  
+//// g cost : distance from start node to current node ::: can be change over time
+//// h cost : estimated distance from current node to goal : ::: can not be change over time
+    public Node(bool b, Vector3 worldPoint, int x, int y)
+    {
+        walkable = b;
+        worldPosition = worldPoint;
+		xIndex = x;
+		yIndex = y;
+    }
 }
