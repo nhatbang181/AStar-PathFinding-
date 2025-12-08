@@ -15,6 +15,8 @@ public class Grid : MonoBehaviour
    public LayerMask unwalkableMask;   
    private PathFinding pathFinding;
    public Transform target;
+   public List<Node> path = new List<Node>();
+   public int GridMaxSize { get => gridSizeX * gridSizeY;}
    private void Start()
    {
       transform.position = new Vector3(0, 0, 0);
@@ -26,6 +28,11 @@ public class Grid : MonoBehaviour
       pathFinding = GetComponent<PathFinding>();
    }
 
+   private void Update()
+   {
+      if (Input.GetKeyDown(KeyCode.Space)) 
+      pathFinding.FindPath(player.position, target.position);
+   }
 
    private void CreateGrid(){
       grid = new Node[gridSizeX, gridSizeY];
@@ -104,13 +111,14 @@ public class Grid : MonoBehaviour
             Gizmos.DrawCube(neighbour.worldPosition, Vector3.one * ((nodeRadius - 0.1f) * 2));
          }
       }
-      List<Node> shortestNodePath = pathFinding.GenerateShortestPathAStar(player.position, target.position);
-      if (shortestNodePath.Count > 0)
+
+    
+      if (path.Count > 0)
       {
       Gizmos.color = Color.magenta;;
-      for (int i = 0; i < shortestNodePath.Count; i++)
+      for (int i = 0; i < path.Count; i++)
       {
-         Gizmos.DrawCube(shortestNodePath[i].worldPosition, Vector3.one * ((nodeRadius - 0.1f) * 2));
+         Gizmos.DrawCube(path[i].worldPosition, Vector3.one * ((nodeRadius - 0.1f) * 2));
       }
       }
    }

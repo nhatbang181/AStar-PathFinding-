@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Node 
+public class Node : IHeapItem<Node>
 {
     public bool walkable;
     public Vector3 worldPosition;
@@ -20,4 +20,13 @@ public class Node
 		xIndex = x;
 		yIndex = y;
     }
+
+    public int CompareTo(Node other)
+    {
+	    int compareValue = fCost.CompareTo(other.fCost);
+	    if (compareValue == 0) compareValue = hCost.CompareTo(other.hCost);
+	    return -compareValue;
+    }
+
+    public int HeapIndex { get; set; }
 }
